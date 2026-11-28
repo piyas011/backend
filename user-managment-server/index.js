@@ -1,6 +1,8 @@
 import express from "express";
+import "dotenv/config";
+
 const app = express();
-const port = process.env.port || 4000;
+const PORT = process.env.PORT;
 
 const users = [
   { id: 1, name: "Piyas", email: "apiyas221@gmail.com" },
@@ -9,13 +11,13 @@ const users = [
 ];
 
 app.get("/", (req, res) => {
-  res.send(users);
+  res.send("Server is running");
 });
 
 app.get("/users", (req, res) => {
-  res.send("User Page");
+  res.send(users);
 });
 
-app.listen(port, () => {
-  console.log("Example app listening on port ", port);
+app.listen(PORT, () => {
+  console.log("Example app listening on port ", PORT);
 });

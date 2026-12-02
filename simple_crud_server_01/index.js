@@ -35,6 +35,14 @@ app.get("/users", async (req, res) => {
   res.send(allUsers);
 });
 //
+
+app.post("/users", async (req, res) => {
+  const newUser = req.body;
+  console.log(newUser);
+  const result = await users.insertOne(newUser);
+  res.send(result);
+});
+
 app.get("/users/:id", async (req, res) => {
   const id = req.params.id;
   const query = { _id: new ObjectId(id) };
@@ -43,10 +51,10 @@ app.get("/users/:id", async (req, res) => {
 });
 //
 
-app.post("/users", async (req, res) => {
-  const newUser = req.body;
-  console.log(newUser);
-  const result = await users.insertOne(newUser);
+app.delete("/users/:id", async (req, res) => {
+  const id = req.params.id;
+  const query = { _id: new ObjectId(id) };
+  const result = await users.deleteOne(query);
   res.send(result);
 });
 
